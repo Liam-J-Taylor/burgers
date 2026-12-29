@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://api.github.com; img-src 'self' data: blob:; form-action 'self'; base-uri 'none'">
+<meta name="robots" content="noindex">
+<title>Admin · Burgers Ranked</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@400;700&family=Shrikhand&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="stripes"></div>
+<div class="shell">
+  <header class="side">
+    <a class="brand" href="index.html">Burgers <br>Ranked</a>
+    <nav>
+      <a href="index.html">Ranking</a>
+      <a href="process.html">Process</a>
+      <a href="submit.html">Submit a place</a>
+      <a href="features.html">Features</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Admin</h1>
+    <p id="status" role="status"></p>
+
+    <form class="stack" id="login">
+      <label>GitHub username <input id="owner" required autocomplete="username"></label>
+      <label>Repository name <input id="repo" required></label>
+      <label>Branch <input id="branch" value="main" required></label>
+      <label>Access token <input id="token" type="password" required autocomplete="current-password"></label>
+      <button class="primary">Sign in</button>
+    </form>
+
+    <div id="panel" hidden>
+      <button type="button" class="link" id="logout">Sign out</button>
+
+      <form class="stack" id="edit">
+        <h2 id="editTitle">Add a burger</h2>
+        <label>Place name <input name="name" required></label>
+        <label>Website <input name="website" type="url" placeholder="https://"></label>
+        <label>Street address <input name="address" required></label>
+        <label>Burger <input name="burger" required></label>
+        <div class="pair">
+          <label>Score out of 10 <input name="score" type="number" min="0" max="10" step="0.1" required></label>
+          <label>Price $ <input name="price" type="text" inputmode="decimal" autocomplete="off" required pattern="\s*\$?\s*\d+([.,]\d{1,2})?\s*" title="A price such as 18 or 18.50"></label>
+          <label>Date eaten <input name="date" type="date" required></label>
+        </div>
+        <label>Description: the burger and why it got that score <textarea name="description" rows="6" maxlength="1500"></textarea></label>
+        <label>Photo <input name="photo" type="file" accept="image/*"></label>
+        <div class="actions">
+          <button class="primary">Save</button>
+          <button type="button" class="link" id="cancel" hidden>Cancel edit</button>
+        </div>
+      </form>
+
+      <h2>Your burgers</h2>
+      <ul id="rows" class="adminrows"></ul>
+
+      <form class="stack" id="processForm">
+        <h2>Process page</h2>
+        <label>Blank line between paragraphs. Start a line with ## for a heading.
+          <textarea id="processText" rows="10"></textarea></label>
+        <button class="primary">Save process</button>
+      </form>
+
+      <form class="stack" id="settings">
+        <h2>Submission form</h2>
+        <label>Web3Forms access key <input id="w3key"></label>
+        <button class="primary">Save key</button>
+      </form>
+    </div>
+  </main>
+</div>
+<script src="js/common.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
