@@ -74,7 +74,7 @@ function startEdit(id) {
   editing = id;
   const b = burgers.find(x => x.id === id), form = $('edit');
   form.reset();
-  for (const f of ['name','website','address','burger','score','price','date']) form.elements[f].value = b[f];
+  for (const f of ['name','website','address','burger','score','price','date','description']) form.elements[f].value = b[f] ?? '';
   $('editTitle').textContent = 'Edit ' + b.name;
   $('cancel').hidden = false;
   form.scrollIntoView();
@@ -119,7 +119,7 @@ $('edit').addEventListener('submit', e => {
     const value = n => form.elements[n].value.trim();
     const id = editing || Date.now().toString(36);
     const b = { id, name: value('name'), website: value('website'), address: value('address'), burger: value('burger'),
-      score: String(Number(value('score'))), price: Number(value('price')).toFixed(2), date: value('date') };
+      score: String(Number(value('score'))), price: Number(value('price').replace(/[$\s]/g, '').replace(',', '.')).toFixed(2), date: value('date'), description: value('description') };
     const file = form.elements.photo.files[0];
     const image = file ? await shrink(file) : null;
     const slug = b.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'burger';

@@ -6,7 +6,7 @@ errors, ids = [], set()
 with open(root / "data/burgers.csv", newline="", encoding="utf-8-sig") as f:
     reader = csv.DictReader(f)
     expected = "id,name,website,address,photo,score,price,burger,date".split(",")
-    if reader.fieldnames != expected:
+    if reader.fieldnames not in (expected, expected + ["description"]):  # older files lack it
         sys.exit("burgers.csv header must be: " + ",".join(expected))
     for line, row in enumerate(reader, start=2):
         def bad(msg):

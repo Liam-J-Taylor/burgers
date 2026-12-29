@@ -8,6 +8,13 @@ const sorters = {
 };
 let all = [], sort = 'rank', flipped = false;
 
+// Number 1 shows its write-up in full; the rest open on tap.
+function review(b, open) {
+  if (!b.description) return null;
+  const text = el('p', { class: 'review' }, b.description);
+  return open ? text : el('details', {}, el('summary', {}, 'Why this score'), text);
+}
+
 function card(b) {
   const top = sort === 'rank' && !flipped && b.rank === 1;
   return el('li', { class: top ? 'item top' : 'item' },
@@ -17,7 +24,8 @@ function card(b) {
       el('h3', {}, placeLink(b)),
       el('div', { class: 'meta' }, b.burger),
       el('div', { class: 'meta' }, b.address),
-      el('div', { class: 'meta' }, niceDate(b.date))),
+      el('div', { class: 'meta' }, niceDate(b.date)),
+      review(b, top)),
     el('div', { class: 'figures' },
       el('div', { class: 'score' }, score(b.score), el('small', {}, ' /10')),
       el('div', {}, money(b.price))));
@@ -27,7 +35,7 @@ function render() {
   const q = $('q').value.trim().toLowerCase();
   const min = $('minScore').value, max = $('maxPrice').value, year = $('year').value;
   const shown = all.filter(b =>
-    (!q || [b.name, b.burger, b.address].join(' ').toLowerCase().includes(q)) &&
+    (!q || [b.name, b.burger, b.address, b.description].join(' ').toLowerCase().includes(q)) &&
     (min === '' || Number(b.score) >= Number(min)) &&
     (max === '' || Number(b.price) <= Number(max)) &&
     (!year || b.date.startsWith(year))

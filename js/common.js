@@ -1,5 +1,5 @@
 'use strict';
-const FIELDS = ['id','name','website','address','photo','score','price','burger','date'];
+const FIELDS = ['id','name','website','address','photo','score','price','burger','date','description'];
 
 function parseCSV(text) {
   const rows = []; let row = [], cell = '', quoted = false;
