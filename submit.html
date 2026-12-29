@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Submit a place · Burgers Ranked</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@400;700&family=Shrikhand&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="stripes"></div>
+<div class="shell">
+  <header class="side">
+    <a class="brand" href="index.html">Burgers <br>Ranked</a>
+    <nav>
+      <a href="index.html">Ranking</a>
+      <a href="process.html">Process</a>
+      <a href="submit.html" aria-current="page">Submit a place</a>
+      <a href="features.html">Features</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Send me somewhere</h1>
+    <form class="stack" id="suggest">
+      <label>Place name <input name="place" required maxlength="100"></label>
+      <label>Street address or suburb <input name="address" required maxlength="200"></label>
+      <label>Website <input name="website" type="url" placeholder="https://"></label>
+      <label>Burger I should order <input name="burger" maxlength="100"></label>
+      <label>Anything else <textarea name="message" rows="4" maxlength="1000"></textarea></label>
+      <input type="checkbox" name="botcheck" class="sr" tabindex="-1" aria-hidden="true">
+      <button class="primary">Send</button>
+      <p id="status" role="status"></p>
+    </form>
+  </main>
+</div>
+<script src="js/submit.js"></script>
+</body>
+</html>

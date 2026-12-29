@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burgers Ranked</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@400;700&family=Shrikhand&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="stripes"></div>
+<div class="shell">
+  <header class="side">
+    <a class="brand" href="index.html">Burgers <br>Ranked</a>
+    <nav>
+      <a href="index.html" aria-current="page">Ranking</a>
+      <a href="process.html">Process</a>
+      <a href="submit.html">Submit a place</a>
+      <a href="features.html">Features</a>
+    </nav>
+  </header>
+  <main>
+    <h1 class="sr">Burger rankings</h1>
+    <form class="controls" id="controls">
+      <input type="search" id="q" placeholder="Search place, burger, street" aria-label="Search place, burger or street">
+      <div class="sorts" role="group" aria-label="Sort by">
+        <button type="button" data-sort="rank">Rank</button>
+        <button type="button" data-sort="price">Price</button>
+        <button type="button" data-sort="date">Date</button>
+        <button type="button" data-sort="name">Name</button>
+      </div>
+      <div class="filters">
+        <label>Score at least <input type="number" id="minScore" min="0" max="10" step="0.1"></label>
+        <label>Price up to $ <input type="number" id="maxPrice" min="0" step="0.5"></label>
+        <label>Year <select id="year"><option value="">All</option></select></label>
+        <button type="reset" class="link">Clear</button>
+      </div>
+    </form>
+    <p id="status" role="status">Loading…</p>
+    <ol id="list" class="list"></ol>
+  </main>
+</div>
+<script src="js/common.js"></script>
+<script src="js/rankings.js"></script>
+</body>
+</html>
